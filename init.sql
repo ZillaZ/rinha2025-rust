@@ -1,0 +1,13 @@
+CREATE UNLOGGED TABLE payments (
+    correlationId UUID PRIMARY KEY,
+    amount DECIMAL NOT NULL,
+    requested_at TIMESTAMP NOT NULL
+);
+
+CREATE INDEX payments_requested_at ON payments (requested_at);
+
+CREATE TABLE IF NOT EXISTS Transactions (
+correlation_id UUID PRIMARY KEY,
+amount DECIMAL NOT NULL,
+requested_at INT NOT NULL
+) ;

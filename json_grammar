@@ -1,0 +1,15 @@
+json = _{ SOI ~ json_value ~ EOI }
+
+WHITESPACE = _{ " " | NEWLINE | "\x09" | "\t" }
+
+json_value = { bool | null | list | object | text | float | integer }
+bool = { "true" | "false" }
+null = { "null" }
+list = { "[" ~ (json_value ~ ("," ~ json_value)*)? ~ "]" }
+object = { "{" ~ (text ~ ":" ~ json_value ~ ("," ~ text ~ ":" ~ json_value)*)? ~ "}" }
+text = @{ dq_text | sq_text }
+dq_text = _{ "\"" ~ (("\\\"") | (!"\"" ~ ANY))* ~ "\"" }
+sq_text = _{ "'" ~ (("\\'") | (!"'" ~ ANY))* ~ "'" }
+integer = @{ neg? ~ ASCII_DIGIT+ }
+float = @{ neg? ~ ASCII_DIGIT+ ~ "." ~ ASCII_DIGIT+ }
+neg = { "-" }

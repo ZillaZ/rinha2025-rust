@@ -1,0 +1,14 @@
+[package]
+name = "rinha2025"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pest = "2.7.10"
+pest_derive = "2.7.10"
+postgres = { version = "*", features = ["with-uuid-1","with-chrono-0_4"] }
+time-format = "1.2.1"
+chrono = "0.4.41"
+pg_bigdecimal = "0.1.5"
+uuid = "1.18.0"
+redis = "*"

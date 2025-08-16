@@ -1,0 +1,31 @@
+document = _{ SOI ~ payload ~ EOI }
+
+whitespace = _{ " " | NEWLINE }
+char = _{ !whitespace ~ !NEWLINE ~ ANY }
+header_key = { (!dd ~ char)+ }
+header_value = { char+ }
+payload = { http_response | first_line }
+first_line = _{ http_method ~ whitespace* ~ request_path ~ whitespace* ~ http_version ~ (NEWLINE ~ http_header ~ (NEWLINE ~ http_header)*)? ~ (NEWLINE+ ~ (json_value ~ (whitespace* ~ json_value)*))? }
+http_response = _{ http_version ~ whitespace* ~ status_code ~ whitespace* ~ status_msg ~ (NEWLINE ~ http_header ~ (NEWLINE ~ http_header)*)? ~ (NEWLINE+ ~ (json_value ~ (whitespace* ~ json_value)*))? }
+status_msg = { char* }
+status_code = { ASCII_DIGIT+ }
+http_method = { "GET" | "POST" }
+request_path = @{ "/" ~ char* }
+http_version = { "HTTP" ~ "/" ~ ASCII_DIGIT ~ "." ~ ASCII_DIGIT }
+http_header = { header_key ~ dd ~ whitespace* ~ header_value+ }
+dd = _{":"}
+
+json = _{ SOI ~ json_value ~ EOI }
+
+WHITESPACE = _{ " " | "\x09" | "\t" }
+json_value = { bool | null | list | object | text | float | integer }
+bool = { "true" | "false" }
+null = { "null" }
+list = { "[" ~ whitespace* ~ (json_value ~ (whitespace* ~ "," ~ whitespace* ~ json_value)*)? ~ whitespace* ~ "]" }
+object = { "{" ~ whitespace* ~ (text ~ whitespace* ~ ":" ~ whitespace* ~ json_value ~ (whitespace* ~ "," ~ whitespace* ~ text ~ whitespace* ~ ":" ~ whitespace* ~ json_value)*)? ~ whitespace* ~ "}" }
+text = @{ dq_text | sq_text }
+dq_text = _{ "\"" ~ (("\\\"") | (!"\"" ~ ANY))* ~ "\"" }
+sq_text = _{ "'" ~ (("\\'") | (!"'" ~ ANY))* ~ "'" }
+integer = @{ neg? ~ ASCII_DIGIT+ }
+float = @{ neg? ~ ASCII_DIGIT+ ~ "." ~ ASCII_DIGIT+ }
+neg = { "-" }
