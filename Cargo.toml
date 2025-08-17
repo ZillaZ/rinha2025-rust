@@ -4,11 +4,22 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-pest = "2.7.10"
-pest_derive = "2.7.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "*"
 postgres = { version = "*", features = ["with-uuid-1","with-chrono-0_4"] }
-time-format = "1.2.1"
+r2d2_postgres = "0.18.2"
 chrono = "0.4.41"
-pg_bigdecimal = "0.1.5"
 uuid = "1.18.0"
 redis = "*"
+httparse = "1.10.1"
+crossbeam = "*"
+socket2 = "0.5.6"
+ureq = { version = "2.9.7", features = ["json"] }
+mio = "*"
+
+[profile.release]
+lto = true          # Enable Link-Time Optimization
+codegen-units = 1   # Maximize optimizations
+strip = true        # Strip debug symbols
+opt-level = 3       # Ensure max optimization level
+panic = "abort"     # Abort on panic for smaller binary

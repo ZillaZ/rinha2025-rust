@@ -1,11 +1,16 @@
 FROM rust
 
 WORKDIR /usr/src/rinha
-RUN mkdir src; touch src/main.rs
-COPY Cargo.toml Cargo.lock http_grammar ./
-RUN cargo fetch
+
+COPY Cargo.toml Cargo.lock ./
+
+RUN mkdir src && \
+    echo "fn main() {}" > src/main.rs && \
+    cargo build --release
+
 COPY src/ ./src/
-EXPOSE 9000
 
 RUN cargo build --release
-CMD ./target/release/rinha2025
+
+EXPOSE 9000
+CMD ["./target/release/rinha2025"]
