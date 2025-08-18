@@ -12,8 +12,8 @@ x-service-templates:
       - ADDR=0.0.0.0:9000
       - REDIS=redis
       - WORKERS=2
-      - INSERTION_WORKERS=1
-      - GLOBAL_WORKERS=4
+      - INSERTION_WORKERS=2
+      - GLOBAL_WORKERS=2
   depends_on:
       - redis
       - api_db
@@ -47,6 +47,8 @@ services:
 
   nginx:
     image: nginx:1.25-alpine
+    sysctls:
+      net.core.somaxconn: 16384
     container_name: rinha-nginxer
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
@@ -90,7 +92,7 @@ services:
       - ADDR=0.0.0.0:9000
       - REDIS=redis
       - WORKERS=2
-      - INSERTION_WORKERS=1
+      - INSERTION_WORKERS=2
       - GLOBAL_WORKERS=2
       - checker=true
     ports:
